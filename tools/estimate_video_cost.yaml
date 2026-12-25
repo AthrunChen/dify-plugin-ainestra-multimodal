@@ -17,8 +17,8 @@ parameters:
       en_US: Video Model ID
       zh_Hans: 视频模型 ID
     human_description:
-      en_US: Target video model identifier (e.g. seedance-2.0-mini-720p, Veo-3.1-lite-1080P, kling-v2-master).
-      zh_Hans: 目标视频模型 ID（如 seedance-2.0-mini-720p、Veo-3.1-lite-1080P、kling-v2-master）。
+      en_US: Target video model identifier (e.g. seedance-2.0-mini-720p, Veo-3.1-lite-1080P, kling-v3-pro, minimax-h3-O).
+      zh_Hans: 目标视频模型 ID（如 seedance-2.0-mini-720p、Veo-3.1-lite-1080P、kling-v3-pro、minimax-h3-O）。
     llm_description: Video model ID supported on Ainestra Cloud.
     form: llm
   - name: duration

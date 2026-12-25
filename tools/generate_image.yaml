@@ -18,8 +18,8 @@ parameters:
       en_US: Image Model ID
       zh_Hans: 图像模型 ID
     human_description:
-      en_US: Target image model ID (e.g. gpt-image-2.6-sunburst, seedream-5.5, grok-imagine-2.0).
-      zh_Hans: 目标图像模型 ID（如 gpt-image-2.6-sunburst、seedream-5.5、grok-imagine-2.0）。
+      en_US: Target image model ID (e.g. gpt-image-2.6-sunburst, gpt-image-2.6-flare, seedream-5.5, grok-imagine-2.0).
+      zh_Hans: 目标图像模型 ID（如 gpt-image-2.6-sunburst、gpt-image-2.6-flare、seedream-5.5、grok-imagine-2.0）。
     llm_description: Image generation model ID.
     form: llm
   - name: prompt

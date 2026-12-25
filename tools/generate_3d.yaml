@@ -18,8 +18,8 @@ parameters:
       en_US: 3D Model ID
       zh_Hans: 3D 模型 ID
     human_description:
-      en_US: 3D generation model ID (e.g. tripo-h-v3.1-text-to-3d, hitem3d-v2.1).
-      zh_Hans: 3D 生成模型 ID（如 tripo-h-v3.1-text-to-3d、hitem3d-v2.1）。
+      en_US: 3D generation model ID (e.g. tripo-h-v3.1-text-to-3d, tripo-p-p2-text-to-3d, hitem3d-v2-image-to-3d).
+      zh_Hans: 3D 生成模型 ID（如 tripo-h-v3.1-text-to-3d、tripo-p-p2-text-to-3d、hitem3d-v2-image-to-3d）。
     llm_description: 3D mesh generation model ID.
     form: llm
   - name: prompt

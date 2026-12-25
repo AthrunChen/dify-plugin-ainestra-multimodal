@@ -13,10 +13,10 @@ Official-schema Dify **Workflow & Agent Tool Plugin** for **[Ainestra Cloud](htt
 ## Included Tools (6 Composable Multimodal Nodes)
 
 1. **`estimate_video_cost`**: Zero-cost pre-flight cost quote & parameter validation via `POST /v1/videos/estimate` before launching a render.
-2. **`generate_video`**: Async video generation (`POST /v1/videos`) for Seedance, Veo 3.1, Kling, Wan, and MiniMax H3 with automatic `Idempotency-Key` protection and optional bounded polling.
-3. **`generate_image`**: Sync (`POST /v1/images/generations`) or async (`POST /v1/images/generations/async`) 1K-8K image generation for GPT Image 2.6, Seedream 5.5, and Grok Imagine 2.0, returning both structured JSON and Dify image messages.
-4. **`generate_music`**: Full-song vocal or instrumental generation (`POST /v1/music/generations`) for Suno v6 / v5 with automatic `Idempotency-Key` and optional polling.
-5. **`generate_3d`**: Text-to-3D and Image-to-3D GLB mesh generation (`POST /v1/3d/generations`) for Tripo v3.1, HiTem3D v2.1, and Trellis.
+2. **`generate_video`**: Async video generation (`POST /v1/videos`) for Seedance 2.0, Veo 3.1, Kling v3 Pro, Wan, and MiniMax H3 (`minimax-h3-O`) with automatic `Idempotency-Key` protection and optional bounded polling.
+3. **`generate_image`**: Sync (`POST /v1/images/generations`) or async (`POST /v1/images/generations/async`) 1K-8K image generation for GPT Image 2.6 (`gpt-image-2.6-sunburst` / `gpt-image-2.6-flare`), Seedream 5.5, and Grok Imagine 2.0, returning both structured JSON and Dify image messages.
+4. **`generate_music`**: Full-song vocal or instrumental generation (`POST /v1/music/generations`) for Suno v6 (`suno-v6` / `suno-v6-wild`), FlowMusic v1 (`flowmusic-v1`), and MiniMax Music 2.6 (`minimax-music-2.6`) with automatic `Idempotency-Key` and optional polling.
+5. **`generate_3d`**: Text-to-3D and Image-to-3D GLB mesh generation (`POST /v1/3d/generations`) for Tripo H v3.1, Tripo P2, HiTem3D v2, and Trellis.
 6. **`get_task_status`**: Universal resumable status poller across `video`, `image`, `music`, and `3d` tasks for long-running Dify workflow loops.
 
 ## Safety & Reliability Highlights
