@@ -1,0 +1,55 @@
+identity:
+  name: get_task_status
+  author: athrunchen
+  label:
+    en_US: Get Multimodal Task Status
+    zh_Hans: 查询多模态任务状态
+description:
+  human:
+    en_US: Poll status and retrieve completed media URLs for an async video, image, music, or 3D generation task ID.
+    zh_Hans: 查询异步视频、生图、音乐或 3D 任务的执行状态并提取最终成品链接。
+  llm: Check status and retrieve output URLs for an async Ainestra Cloud video, image, music, or 3D generation task.
+parameters:
+  - name: task_type
+    type: select
+    required: true
+    default: video
+    options:
+      - value: video
+        label:
+          en_US: Video (/v1/videos/{id})
+          zh_Hans: 视频（/v1/videos/{id}）
+      - value: image
+        label:
+          en_US: Image (/v1/images/tasks/{id})
+          zh_Hans: 图像（/v1/images/tasks/{id}）
+      - value: music
+        label:
+          en_US: Music (/v1/music/tasks/{id})
+          zh_Hans: 音乐（/v1/music/tasks/{id}）
+      - value: "3d"
+        label:
+          en_US: 3D Mesh (/v1/3d/tasks/{id})
+          zh_Hans: 3D 模型（/v1/3d/tasks/{id}）
+    label:
+      en_US: Task Type
+      zh_Hans: 任务类型
+    human_description:
+      en_US: Modality of the async generation task (video, image, music, or 3d).
+      zh_Hans: 异步生成任务所属模态（video、image、music 或 3d）。
+    llm_description: "Task modality type (video, image, music, or 3d)."
+    form: llm
+  - name: task_id
+    type: string
+    required: true
+    label:
+      en_US: Task ID
+      zh_Hans: 任务 ID
+    human_description:
+      en_US: Task identifier returned by generate_video, generate_image, generate_music, or generate_3d.
+      zh_Hans: 由多模态生成工具返回的任务 ID。
+    llm_description: Alphanumeric task identifier to query.
+    form: llm
+extra:
+  python:
+    source: tools/get_task_status.py

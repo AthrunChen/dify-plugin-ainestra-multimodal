@@ -1,0 +1,73 @@
+identity:
+  name: generate_3d
+  author: athrunchen
+  label:
+    en_US: Generate 3D Mesh
+    zh_Hans: 生成 3D 模型
+description:
+  human:
+    en_US: Generate 3D meshes (GLB) from text or a public HTTPS reference image via POST /v1/3d/generations (Tripo v3.1, HiTem3D v2.1, Trellis).
+    zh_Hans: 通过文本或参考图链接生成 3D 网格模型（GLB），支持 Tripo v3.1、HiTem3D v2.1 与 Trellis。
+  llm: Generate a 3D mesh (GLB) from a text prompt or public HTTPS image URL via Ainestra Cloud POST /v1/3d/generations.
+parameters:
+  - name: model
+    type: string
+    required: true
+    default: tripo-h-v3.1-text-to-3d
+    label:
+      en_US: 3D Model ID
+      zh_Hans: 3D 模型 ID
+    human_description:
+      en_US: 3D generation model ID (e.g. tripo-h-v3.1-text-to-3d, hitem3d-v2.1).
+      zh_Hans: 3D 生成模型 ID（如 tripo-h-v3.1-text-to-3d、hitem3d-v2.1）。
+    llm_description: 3D mesh generation model ID.
+    form: llm
+  - name: prompt
+    type: string
+    required: false
+    label:
+      en_US: Prompt
+      zh_Hans: 提示词
+    human_description:
+      en_US: Text description of the 3D object (required if image_url is omitted).
+      zh_Hans: 3D 物体文本描述（未提供 image_url 时必填）。
+    llm_description: Text description of the 3D object.
+    form: llm
+  - name: image_url
+    type: string
+    required: false
+    label:
+      en_US: Reference Image URL
+      zh_Hans: 参考图 HTTPS 链接
+    human_description:
+      en_US: Optional public HTTPS image URL for image-to-3D reconstruction.
+      zh_Hans: 可选图生 3D 参考图公网 HTTPS 链接。
+    llm_description: Optional public HTTPS image URL for image-to-3D generation.
+    form: llm
+  - name: wait
+    type: boolean
+    required: false
+    default: false
+    label:
+      en_US: Wait For Completion
+      zh_Hans: 等待生成完成
+    human_description:
+      en_US: When true, poll GET /v1/3d/tasks/{id} up to max_wait_seconds.
+      zh_Hans: 开启后轮询 3D 任务直至完成或达到最大等待时长。
+    llm_description: Whether to poll until completion.
+    form: form
+  - name: max_wait_seconds
+    type: number
+    required: false
+    default: 120
+    label:
+      en_US: Max Wait Seconds
+      zh_Hans: 最大等待秒数
+    human_description:
+      en_US: Maximum polling wait seconds when wait=true (5-180s).
+      zh_Hans: 最大轮询等待秒数（5-180 秒）。
+    llm_description: Maximum polling wait seconds (5-180).
+    form: form
+extra:
+  python:
+    source: tools/generate_3d.py

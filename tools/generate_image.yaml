@@ -1,0 +1,86 @@
+identity:
+  name: generate_image
+  author: athrunchen
+  label:
+    en_US: Generate Image
+    zh_Hans: 生成高清图像
+description:
+  human:
+    en_US: Generate 1K-8K images via sync POST /v1/images/generations or async POST /v1/images/generations/async (GPT Image 2.6, Seedream 5.5, Grok Imagine 2.0).
+    zh_Hans: 通过同步或异步接口生成 1K-8K 高清图像（GPT Image 2.6、Seedream 5.5、Grok Imagine 2.0），支持直接输出 Dify 图片消息。
+  llm: Generate an image using Ainestra Cloud image models (GPT Image 2.6, Seedream 5.5, Grok Imagine 2.0). Returns structured JSON and image messages.
+parameters:
+  - name: model
+    type: string
+    required: true
+    default: gpt-image-2.6-sunburst
+    label:
+      en_US: Image Model ID
+      zh_Hans: 图像模型 ID
+    human_description:
+      en_US: Target image model ID (e.g. gpt-image-2.6-sunburst, seedream-5.5, grok-imagine-2.0).
+      zh_Hans: 目标图像模型 ID（如 gpt-image-2.6-sunburst、seedream-5.5、grok-imagine-2.0）。
+    llm_description: Image generation model ID.
+    form: llm
+  - name: prompt
+    type: string
+    required: true
+    label:
+      en_US: Prompt
+      zh_Hans: 提示词
+    human_description:
+      en_US: Visual prompt describing the image to generate.
+      zh_Hans: 描述要生成画面的提示词。
+    llm_description: Detailed visual description prompt for image generation.
+    form: llm
+  - name: size
+    type: string
+    required: false
+    default: "1024x1024"
+    label:
+      en_US: Image Size
+      zh_Hans: 图像分辨率
+    human_description:
+      en_US: Resolution string such as 1024x1024, 1536x1024, 1024x1536, or 2048x2048.
+      zh_Hans: 分辨率尺寸，如 1024x1024、1536x1024、1024x1536 或 2048x2048。
+    llm_description: Output image resolution such as 1024x1024 or 2048x2048.
+    form: llm
+  - name: async_mode
+    type: boolean
+    required: false
+    default: false
+    label:
+      en_US: Use Async Endpoint
+      zh_Hans: 使用异步生图接口
+    human_description:
+      en_US: Submit via POST /v1/images/generations/async (recommended for 4K/8K renders).
+      zh_Hans: 开启后调用 POST /v1/images/generations/async（适合 4K/8K 高清出图）。
+    llm_description: Set true to use the async image generation endpoint.
+    form: form
+  - name: wait
+    type: boolean
+    required: false
+    default: true
+    label:
+      en_US: Wait For Async Completion
+      zh_Hans: 等待异步出图完成
+    human_description:
+      en_US: When async_mode=true, poll until completed or max_wait_seconds elapses.
+      zh_Hans: 异步模式下是否轮询直至出图完成。
+    llm_description: Whether to poll async image generation until completed.
+    form: form
+  - name: max_wait_seconds
+    type: number
+    required: false
+    default: 120
+    label:
+      en_US: Max Wait Seconds
+      zh_Hans: 最大等待秒数
+    human_description:
+      en_US: Maximum polling wait seconds when async_mode=true and wait=true (5-180s).
+      zh_Hans: 异步等待最大秒数（5-180 秒）。
+    llm_description: Maximum polling wait seconds (5-180).
+    form: form
+extra:
+  python:
+    source: tools/generate_image.py

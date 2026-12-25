@@ -1,0 +1,97 @@
+identity:
+  name: generate_video
+  author: athrunchen
+  label:
+    en_US: Generate Video
+    zh_Hans: 生成 AI 视频
+description:
+  human:
+    en_US: Submit an async video generation job (Seedance, Veo 3.1, Kling, Wan, MiniMax H3) with Idempotency-Key protection and optional bounded polling.
+    zh_Hans: 提交异步视频生成任务（Seedance、Veo 3.1、Kling、Wan、MiniMax H3），自动附带幂等键并支持可选有界轮询。
+  llm: Generate a video from text or a reference image URL using Ainestra Cloud POST /v1/videos. Returns the task ID and, when wait=true, polls up to max_wait_seconds for the completed MP4 URL.
+parameters:
+  - name: model
+    type: string
+    required: true
+    default: seedance-2.0-mini-720p
+    label:
+      en_US: Video Model ID
+      zh_Hans: 视频模型 ID
+    human_description:
+      en_US: Video model ID (e.g. seedance-2.0-mini-720p, Veo-3.1-lite-1080P, kling-v2-master).
+      zh_Hans: 视频模型 ID（如 seedance-2.0-mini-720p、Veo-3.1-lite-1080P、kling-v2-master）。
+    llm_description: Video generation model identifier.
+    form: llm
+  - name: prompt
+    type: string
+    required: true
+    label:
+      en_US: Prompt
+      zh_Hans: 提示词
+    human_description:
+      en_US: Scene, camera motion, lighting, and subject prompt for video generation.
+      zh_Hans: 视频画面、运镜、光影与主体描述提示词。
+    llm_description: Detailed scene and motion prompt for the video.
+    form: llm
+  - name: duration
+    type: number
+    required: false
+    default: 5
+    label:
+      en_US: Duration (seconds)
+      zh_Hans: 时长（秒）
+    human_description:
+      en_US: Target video duration in seconds.
+      zh_Hans: 目标视频时长（秒）。
+    llm_description: Target video duration in seconds.
+    form: llm
+  - name: aspect_ratio
+    type: string
+    required: false
+    default: "16:9"
+    label:
+      en_US: Aspect Ratio
+      zh_Hans: 画幅比例
+    human_description:
+      en_US: Output aspect ratio (e.g. 16:9, 9:16, 1:1).
+      zh_Hans: 输出画幅比例（如 16:9、9:16、1:1）。
+    llm_description: Output aspect ratio such as 16:9, 9:16, or 1:1.
+    form: llm
+  - name: image_url
+    type: string
+    required: false
+    label:
+      en_US: Reference Image URL
+      zh_Hans: 参考图 HTTPS 链接
+    human_description:
+      en_US: Optional public HTTPS image URL for image-to-video conditioning.
+      zh_Hans: 可选图生视频参考图公网 HTTPS 链接。
+    llm_description: Optional public HTTPS image URL for image-to-video generation.
+    form: llm
+  - name: wait
+    type: boolean
+    required: false
+    default: false
+    label:
+      en_US: Wait For Completion
+      zh_Hans: 等待生成完成
+    human_description:
+      en_US: When true, poll GET /v1/videos/{id} with exponential backoff up to max_wait_seconds.
+      zh_Hans: 开启后将以指数退避轮询任务直至完成或达到最大等待时长。
+    llm_description: Whether to poll until completion before returning.
+    form: form
+  - name: max_wait_seconds
+    type: number
+    required: false
+    default: 120
+    label:
+      en_US: Max Wait Seconds
+      zh_Hans: 最大等待秒数
+    human_description:
+      en_US: Maximum polling wait seconds when wait=true (clamped to 5-180 seconds).
+      zh_Hans: 开启等待后的最大轮询时长（限制在 5-180 秒）。
+    llm_description: Maximum polling wait time in seconds (5 to 180).
+    form: form
+extra:
+  python:
+    source: tools/generate_video.py

@@ -1,0 +1,96 @@
+identity:
+  name: generate_music
+  author: athrunchen
+  label:
+    en_US: Generate Music
+    zh_Hans: 生成 AI 音乐
+description:
+  human:
+    en_US: Generate full songs or instrumental tracks via POST /v1/music/generations (Suno v6 / v5) with automatic Idempotency-Key protection.
+    zh_Hans: 通过 POST /v1/music/generations 生成人声或纯音乐曲目（Suno v6 / v5），自动附带幂等键并支持可选轮询。
+  llm: Generate a song or instrumental soundtrack using Ainestra Cloud POST /v1/music/generations (Suno v6 / v5).
+parameters:
+  - name: model
+    type: string
+    required: true
+    default: suno-v6
+    label:
+      en_US: Music Model ID
+      zh_Hans: 音乐模型 ID
+    human_description:
+      en_US: Music model ID (e.g. suno-v6, suno-v6-mini, suno-v5).
+      zh_Hans: 音乐模型 ID（如 suno-v6、suno-v6-mini、suno-v5）。
+    llm_description: Music generation model ID.
+    form: llm
+  - name: prompt
+    type: string
+    required: true
+    label:
+      en_US: Lyrics or Style Prompt
+      zh_Hans: 歌词或风格提示词
+    human_description:
+      en_US: Lyrics, musical genre, mood, instrumentation, or BPM description.
+      zh_Hans: 歌词、流派、情绪、配器或节奏描述。
+    llm_description: Lyrics or musical style prompt.
+    form: llm
+  - name: make_instrumental
+    type: boolean
+    required: false
+    default: false
+    label:
+      en_US: Instrumental Only
+      zh_Hans: 仅生成纯音乐
+    human_description:
+      en_US: Set true to generate an instrumental track without vocals.
+      zh_Hans: 开启后生成无唱词纯音乐伴奏。
+    llm_description: Whether to generate an instrumental track without vocals.
+    form: form
+  - name: tags
+    type: string
+    required: false
+    label:
+      en_US: Style Tags
+      zh_Hans: 风格标签
+    human_description:
+      en_US: Optional comma-separated genre and mood tags.
+      zh_Hans: 可选逗号分隔的曲风与情绪标签。
+    llm_description: Optional genre and mood tags.
+    form: llm
+  - name: title
+    type: string
+    required: false
+    label:
+      en_US: Track Title
+      zh_Hans: 曲目标题
+    human_description:
+      en_US: Optional song title.
+      zh_Hans: 可选歌曲名称。
+    llm_description: Optional song title.
+    form: llm
+  - name: wait
+    type: boolean
+    required: false
+    default: false
+    label:
+      en_US: Wait For Completion
+      zh_Hans: 等待生成完成
+    human_description:
+      en_US: When true, poll GET /v1/music/tasks/{id} up to max_wait_seconds.
+      zh_Hans: 开启后轮询音乐任务直至完成或超时。
+    llm_description: Whether to poll until completion.
+    form: form
+  - name: max_wait_seconds
+    type: number
+    required: false
+    default: 120
+    label:
+      en_US: Max Wait Seconds
+      zh_Hans: 最大等待秒数
+    human_description:
+      en_US: Maximum polling wait seconds when wait=true (5-180s).
+      zh_Hans: 最大轮询等待秒数（5-180 秒）。
+    llm_description: Maximum polling wait seconds (5-180).
+    form: form
+extra:
+  python:
+    source: tools/generate_music.py
