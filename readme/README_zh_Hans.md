@@ -2,8 +2,9 @@
 
 面向 **[Ainestra Cloud](https://ainestracloud.com/zh-hans/?utm_source=github&utm_medium=oss&utm_campaign=dify-plugin-ainestra-multimodal)**（`https://api.ainestracloud.com`）的官方规范 Dify 多模态工作流插件，在 Dify Workflow / Agent 中使用单个 API Key 统一编排**视频、高分辨率生图、音乐与 3D 网格生成**。
 
+- **Dify 官方插件市场（已上架）**：https://marketplace.dify.ai/plugins/athrunchen/ainestra_multimodal （[PR #4518 已合入](https://github.com/langgenius/dify-plugins/pull/4518)）
 - **开源仓库**：https://github.com/AthrunChen/dify-plugin-ainestra-multimodal
-- **配套 LLM 模型供应商插件（已上架 Dify 官方市场）**：https://marketplace.dify.ai/plugins/athrunchen/ainestra
+- **配套 LLM 模型供应商插件（已上架 Dify 官方市场 `v1.2.0`）**：https://marketplace.dify.ai/plugins/athrunchen/ainestra （[PR #4512](https://github.com/langgenius/dify-plugins/pull/4512) / [#4521](https://github.com/langgenius/dify-plugins/pull/4521)）
 - **官网与获取 API Key**：https://ainestracloud.com/zh-hans/?utm_source=github&utm_medium=oss&utm_campaign=dify-plugin-ainestra-multimodal
 - **中文开发文档**：https://docs.ainestracloud.com/
 

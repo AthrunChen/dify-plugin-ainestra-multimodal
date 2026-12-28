@@ -1,11 +1,13 @@
 # Ainestra Cloud Multimodal — Workflow Tool Plugin for Dify
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](./LICENSE)
+[![Dify Official Marketplace](https://img.shields.io/badge/Dify_Marketplace-Live-0066FF)](https://marketplace.dify.ai/plugins/athrunchen/ainestra_multimodal)
 
 Official-schema Dify **Workflow & Agent Tool Plugin** for **[Ainestra Cloud](https://ainestracloud.com/?utm_source=github&utm_medium=oss&utm_campaign=dify-plugin-ainestra-multimodal)** (`https://api.ainestracloud.com`), bringing unified **Video, 1K-8K Image, Music, and 3D Mesh** generation to Dify Workflows on a single API key.
 
+- **Official Dify Marketplace (Live)**: https://marketplace.dify.ai/plugins/athrunchen/ainestra_multimodal ([PR #4518 merged](https://github.com/langgenius/dify-plugins/pull/4518))
 - **Source Repository**: https://github.com/AthrunChen/dify-plugin-ainestra-multimodal
-- **Companion LLM Model Provider (Live on Dify Marketplace)**: https://marketplace.dify.ai/plugins/athrunchen/ainestra
+- **Companion LLM Model Provider (Live on Dify Marketplace, `v1.2.0`)**: https://marketplace.dify.ai/plugins/athrunchen/ainestra ([PR #4512](https://github.com/langgenius/dify-plugins/pull/4512) / [#4521](https://github.com/langgenius/dify-plugins/pull/4521))
 - **Official Website & Get API Key**: https://ainestracloud.com/?utm_source=github&utm_medium=oss&utm_campaign=dify-plugin-ainestra-multimodal
 - **Documentation Hub**: https://docs.ainestracloud.com/
 - **Chinese Documentation**: [readme/README_zh_Hans.md](readme/README_zh_Hans.md)
