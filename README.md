@@ -8,8 +8,8 @@ Official-schema Dify **Workflow & Agent Tool Plugin** for **[Ainestra Cloud](htt
 - **Official Dify Marketplace (Live)**: https://marketplace.dify.ai/plugins/athrunchen/ainestra_multimodal ([PR #4518 merged](https://github.com/langgenius/dify-plugins/pull/4518))
 - **Source Repository**: https://github.com/AthrunChen/dify-plugin-ainestra-multimodal
 - **Companion LLM Model Provider (Live on Dify Marketplace, `v1.2.0`)**: https://marketplace.dify.ai/plugins/athrunchen/ainestra ([PR #4512](https://github.com/langgenius/dify-plugins/pull/4512) / [#4521](https://github.com/langgenius/dify-plugins/pull/4521))
-- **Official Website & Get API Key**: https://ainestracloud.com/?utm_source=github&utm_medium=oss&utm_campaign=dify-plugin-ainestra-multimodal
-- **Documentation Hub**: https://docs.ainestracloud.com/
+- **Official Website & Get API Key**: https://ainestracloud.com/?utm_source=github&utm_medium=oss&utm_campaign=dify-plugin-ainestra-multimodal&utm_content=readme-en
+- **Documentation Hub**: https://docs.ainestracloud.com/?utm_source=github&utm_medium=oss&utm_campaign=dify-plugin-ainestra-multimodal&utm_content=docs-en
 - **Chinese Documentation**: [readme/README_zh_Hans.md](readme/README_zh_Hans.md)
 
 ## Included Tools (6 Composable Multimodal Nodes)
@@ -34,6 +34,15 @@ Official-schema Dify **Workflow & Agent Tool Plugin** for **[Ainestra Cloud](htt
 2. Open **Tools -> Ainestra Cloud Multimodal -> Authorize**.
 3. Paste your **Ainestra Cloud API Key** (validated via `GET https://api.ainestracloud.com/v1/models` without generating media).
 4. Add any of the 6 tools (`estimate_video_cost`, `generate_video`, `generate_image`, `generate_music`, `generate_3d`, `get_task_status`) to your Dify Workflow, Chatflow, or Agent.
+
+## 1-Click Importable Dual-Plugin Dify Workflows (`workflows/` · High-Throughput Production DSL)
+
+Install both Official Dify Marketplace plugins ([`athrunchen/ainestra`](https://marketplace.dify.ai/plugins/athrunchen/ainestra) + [`athrunchen/ainestra_multimodal`](https://marketplace.dify.ai/plugins/athrunchen/ainestra_multimodal)), import either DSL file via **Dify Studio -> Import DSL File**, enter your [Ainestra Cloud API Key](https://ainestracloud.com/?utm_source=github&utm_medium=oss&utm_campaign=dify-plugin-ainestra-multimodal&utm_content=dsl-templates), and run end-to-end multimodal pipelines immediately:
+
+| Template DSL | End-to-End Pipeline | Frontier Models & Tools Chained |
+| --- | --- | --- |
+| [`workflows/short-drama-multimodal-production.yml`](./workflows/short-drama-multimodal-production.yml) | Short-Drama Keyframe + 1080p Video + Synced BGM Factory | `claude-sonnet-5-6` (`deepseek-v4-pro` failover) → `generate_image` (`gpt-image-2.6-sunburst`) + `estimate_video_cost` → `generate_video` (`kling-v3-pro` / `seedance-2.0-mini-720p` / `Veo-3.1-lite-1080P`) + `generate_music` (`suno-v6`) |
+| [`workflows/ecommerce-3d-promo-video-studio.yml`](./workflows/ecommerce-3d-promo-video-studio.yml) | E-Commerce Studio Poster + 3D GLB + Turntable Promo Video | `gpt-6.3-astra` (`claude-sonnet-5-6` failover) → `generate_image` (`gpt-image-2.6-flare`) + `generate_3d` (`tripo-h-v3.1` / `tripo-p-p2` / `hitem3d-v2`) + `generate_video` (`Veo-3.1-lite-1080P`) |
 
 ## Development & Offline Testing
 

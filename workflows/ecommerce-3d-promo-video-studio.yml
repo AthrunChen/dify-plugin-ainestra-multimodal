@@ -1,0 +1,207 @@
+app:
+  description: >-
+    1-Click E-Commerce Product Visual, 3D GLB Asset & Promo Video Studio powered by
+    BOTH Official Dify Marketplace plugins (athrunchen/ainestra +
+    athrunchen/ainestra_multimodal): writes product creative direction with
+    gpt-6.3-astra, generates a studio hero image with gpt-image-2.6-flare, and runs
+    parallel Tripo H v3.1 3D GLB mesh + Veo-3.1-lite-1080P promo video rendering.
+  icon: "\U0001F4E6"
+  icon_background: "#DBEAFE"
+  mode: workflow
+  name: Ainestra Dual-Plugin E-Commerce Poster + 3D GLB + Promo Video Studio
+  use_icon_as_answer_icon: false
+kind: app
+version: 0.1.5
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      enabled: false
+    opening_statement: ""
+    retriever_resource:
+      enabled: false
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    text_to_speech:
+      enabled: false
+  graph:
+    edges:
+      - id: edge-start-creative
+        source: start
+        sourceHandle: source
+        target: creative_llm
+        targetHandle: target
+        type: custom
+      - id: edge-creative-poster
+        source: creative_llm
+        sourceHandle: source
+        target: product_poster
+        targetHandle: target
+        type: custom
+      - id: edge-creative-3d
+        source: creative_llm
+        sourceHandle: source
+        target: product_3d
+        targetHandle: target
+        type: custom
+      - id: edge-creative-video
+        source: creative_llm
+        sourceHandle: source
+        target: promo_video
+        targetHandle: target
+        type: custom
+      - id: edge-poster-end
+        source: product_poster
+        sourceHandle: source
+        target: end_bundle
+        targetHandle: target
+        type: custom
+      - id: edge-3d-end
+        source: product_3d
+        sourceHandle: source
+        target: end_bundle
+        targetHandle: target
+        type: custom
+      - id: edge-video-end
+        source: promo_video
+        sourceHandle: source
+        target: end_bundle
+        targetHandle: target
+        type: custom
+    nodes:
+      - id: start
+        type: custom
+        data:
+          title: Product SKU Brief
+          type: start
+          variables:
+            - label: Product Description & Materials
+              max_length: 2000
+              required: true
+              type: paragraph
+              variable: product_brief
+            - label: 3D Mesh Model
+              options:
+                - tripo-h-v3.1
+                - tripo-p-p2
+                - hitem3d-v2
+              required: true
+              type: select
+              variable: model_3d
+      - id: creative_llm
+        type: custom
+        data:
+          title: Product Art Direction (GPT-6.3 Astra)
+          type: llm
+          context:
+            enabled: false
+          model:
+            completion_params:
+              fallback_model: claude-sonnet-5-6
+              max_tokens: 1024
+              retries: 2
+              temperature: 0.4
+            mode: chat
+            name: gpt-6.3-astra
+            provider: athrunchen/ainestra/ainestra
+          prompt_template:
+            - role: system
+              text: >-
+                Write a crisp commercial studio product prompt specifying material finish,
+                clean orthographic geometry, softbox studio lighting, and slow turntable
+                camera motion for synchronized poster, 3D GLB, and 1080p promo video output.
+            - role: user
+              text: "Product SKU brief: {{#start.product_brief#}}"
+      - id: product_poster
+        type: custom
+        data:
+          title: Generate 2K Studio Hero Image (GPT Image 2.6 Flare)
+          type: tool
+          provider_id: athrunchen/ainestra_multimodal/ainestra_multimodal
+          provider_name: athrunchen/ainestra_multimodal/ainestra_multimodal
+          provider_type: builtin
+          tool_name: generate_image
+          tool_parameters:
+            model:
+              type: constant
+              value: gpt-image-2.6-flare
+            prompt:
+              type: mixed
+              value: "{{#creative_llm.text#}}"
+            size:
+              type: constant
+              value: 2048x2048
+          tool_configurations:
+            async_mode: false
+            wait: true
+            max_wait_seconds: 120
+      - id: product_3d
+        type: custom
+        data:
+          title: Generate Interactive 3D GLB Mesh
+          type: tool
+          provider_id: athrunchen/ainestra_multimodal/ainestra_multimodal
+          provider_name: athrunchen/ainestra_multimodal/ainestra_multimodal
+          provider_type: builtin
+          tool_name: generate_3d
+          tool_parameters:
+            model:
+              type: mixed
+              value: "{{#start.model_3d#}}"
+            prompt:
+              type: mixed
+              value: "{{#creative_llm.text#}}"
+          tool_configurations:
+            wait: true
+            max_wait_seconds: 180
+      - id: promo_video
+        type: custom
+        data:
+          title: Render 1080p Turntable Promo Video (Veo 3.1)
+          type: tool
+          provider_id: athrunchen/ainestra_multimodal/ainestra_multimodal
+          provider_name: athrunchen/ainestra_multimodal/ainestra_multimodal
+          provider_type: builtin
+          tool_name: generate_video
+          tool_parameters:
+            model:
+              type: constant
+              value: Veo-3.1-lite-1080P
+            prompt:
+              type: mixed
+              value: "{{#creative_llm.text#}}"
+            duration:
+              type: constant
+              value: 5
+            aspect_ratio:
+              type: constant
+              value: "16:9"
+          tool_configurations:
+            wait: true
+            max_wait_seconds: 180
+      - id: end_bundle
+        type: custom
+        data:
+          title: Commercial Media & 3D Asset Bundle
+          type: end
+          outputs:
+            - value_selector:
+                - creative_llm
+                - text
+              variable: art_direction
+            - value_selector:
+                - product_poster
+                - text
+              variable: poster_result
+            - value_selector:
+                - product_3d
+                - text
+              variable: mesh_3d_result
+            - value_selector:
+                - promo_video
+                - text
+              variable: promo_video_result

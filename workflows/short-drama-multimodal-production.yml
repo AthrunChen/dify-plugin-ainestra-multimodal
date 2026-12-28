@@ -1,0 +1,249 @@
+app:
+  description: >-
+    1-Click End-to-End Short-Drama Multimodal Factory combining BOTH Official Dify
+    Marketplace plugins (athrunchen/ainestra LLM + athrunchen/ainestra_multimodal
+    Image/Video/Music): writes visual direction with claude-sonnet-5-6, generates a
+    9:16 keyframe with gpt-image-2.6-sunburst, quotes & renders 1080p video with
+    kling-v3-pro, and composes synced soundtrack with suno-v6 on one API key.
+  icon: "\U0001F3A5"
+  icon_background: "#EDE9FE"
+  mode: workflow
+  name: Ainestra Dual-Plugin Short-Drama Video + Keyframe + BGM Studio
+  use_icon_as_answer_icon: false
+kind: app
+version: 0.1.5
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      enabled: false
+    opening_statement: ""
+    retriever_resource:
+      enabled: false
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    text_to_speech:
+      enabled: false
+  graph:
+    edges:
+      - id: edge-start-director
+        source: start
+        sourceHandle: source
+        target: director_llm
+        targetHandle: target
+        type: custom
+      - id: edge-director-image
+        source: director_llm
+        sourceHandle: source
+        target: keyframe_image
+        targetHandle: target
+        type: custom
+      - id: edge-director-estimate
+        source: director_llm
+        sourceHandle: source
+        target: video_quote
+        targetHandle: target
+        type: custom
+      - id: edge-estimate-video
+        source: video_quote
+        sourceHandle: source
+        target: render_video
+        targetHandle: target
+        type: custom
+      - id: edge-director-music
+        source: director_llm
+        sourceHandle: source
+        target: render_music
+        targetHandle: target
+        type: custom
+      - id: edge-image-end
+        source: keyframe_image
+        sourceHandle: source
+        target: end_assets
+        targetHandle: target
+        type: custom
+      - id: edge-video-end
+        source: render_video
+        sourceHandle: source
+        target: end_assets
+        targetHandle: target
+        type: custom
+      - id: edge-music-end
+        source: render_music
+        sourceHandle: source
+        target: end_assets
+        targetHandle: target
+        type: custom
+    nodes:
+      - id: start
+        type: custom
+        data:
+          title: Short-Drama Scene Brief
+          type: start
+          variables:
+            - label: Scene Concept
+              max_length: 2000
+              required: true
+              type: paragraph
+              variable: scene_brief
+            - label: Video Model
+              options:
+                - kling-v3-pro
+                - seedance-2.0-mini-720p
+                - Veo-3.1-lite-1080P
+              required: true
+              type: select
+              variable: video_model
+            - label: Aspect Ratio
+              options:
+                - "9:16"
+                - "16:9"
+              required: true
+              type: select
+              variable: aspect_ratio
+      - id: director_llm
+        type: custom
+        data:
+          title: Direct Cinematic Prompt (Claude Sonnet 5.6)
+          type: llm
+          context:
+            enabled: false
+          model:
+            completion_params:
+              fallback_model: deepseek-v4-pro
+              max_tokens: 1024
+              retries: 2
+              temperature: 0.5
+            mode: chat
+            name: claude-sonnet-5-6
+            provider: athrunchen/ainestra/ainestra
+          prompt_template:
+            - role: system
+              text: >-
+                Expand the scene brief into one concise, vivid visual cinematography
+                prompt (camera movement, lighting, framing, subject details, and mood)
+                suitable for keyframe image, video, and atmospheric BGM generation.
+            - role: user
+              text: >-
+                Aspect ratio: {{#start.aspect_ratio#}}
+                Scene brief: {{#start.scene_brief#}}
+      - id: keyframe_image
+        type: custom
+        data:
+          title: Generate 9:16 Hero Keyframe (GPT Image 2.6)
+          type: tool
+          provider_id: athrunchen/ainestra_multimodal/ainestra_multimodal
+          provider_name: athrunchen/ainestra_multimodal/ainestra_multimodal
+          provider_type: builtin
+          tool_name: generate_image
+          tool_parameters:
+            model:
+              type: constant
+              value: gpt-image-2.6-sunburst
+            prompt:
+              type: mixed
+              value: "{{#director_llm.text#}}"
+            size:
+              type: constant
+              value: 1024x1536
+          tool_configurations:
+            async_mode: false
+            wait: true
+            max_wait_seconds: 120
+      - id: video_quote
+        type: custom
+        data:
+          title: Pre-Flight Video Cost Quote (Zero-Cost)
+          type: tool
+          provider_id: athrunchen/ainestra_multimodal/ainestra_multimodal
+          provider_name: athrunchen/ainestra_multimodal/ainestra_multimodal
+          provider_type: builtin
+          tool_name: estimate_video_cost
+          tool_parameters:
+            model:
+              type: mixed
+              value: "{{#start.video_model#}}"
+            prompt:
+              type: mixed
+              value: "{{#director_llm.text#}}"
+            duration:
+              type: constant
+              value: 5
+            aspect_ratio:
+              type: mixed
+              value: "{{#start.aspect_ratio#}}"
+      - id: render_video
+        type: custom
+        data:
+          title: Render Async Video Shot
+          type: tool
+          provider_id: athrunchen/ainestra_multimodal/ainestra_multimodal
+          provider_name: athrunchen/ainestra_multimodal/ainestra_multimodal
+          provider_type: builtin
+          tool_name: generate_video
+          tool_parameters:
+            model:
+              type: mixed
+              value: "{{#start.video_model#}}"
+            prompt:
+              type: mixed
+              value: "{{#director_llm.text#}}"
+            duration:
+              type: constant
+              value: 5
+            aspect_ratio:
+              type: mixed
+              value: "{{#start.aspect_ratio#}}"
+          tool_configurations:
+            wait: true
+            max_wait_seconds: 180
+      - id: render_music
+        type: custom
+        data:
+          title: Compose Synced BGM (Suno v6)
+          type: tool
+          provider_id: athrunchen/ainestra_multimodal/ainestra_multimodal
+          provider_name: athrunchen/ainestra_multimodal/ainestra_multimodal
+          provider_type: builtin
+          tool_name: generate_music
+          tool_parameters:
+            model:
+              type: constant
+              value: suno-v6
+            prompt:
+              type: mixed
+              value: "Cinematic background score matching: {{#director_llm.text#}}"
+          tool_configurations:
+            instrumental: true
+            wait: true
+            max_wait_seconds: 150
+      - id: end_assets
+        type: custom
+        data:
+          title: Multimodal Production Bundle Output
+          type: end
+          outputs:
+            - value_selector:
+                - director_llm
+                - text
+              variable: directed_prompt
+            - value_selector:
+                - keyframe_image
+                - text
+              variable: keyframe_result
+            - value_selector:
+                - video_quote
+                - text
+              variable: video_estimate
+            - value_selector:
+                - render_video
+                - text
+              variable: video_result
+            - value_selector:
+                - render_music
+                - text
+              variable: music_result
